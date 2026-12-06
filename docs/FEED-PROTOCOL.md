@@ -46,6 +46,10 @@ repo and aren't included.
 | **`0xED`** | **ADS-L** | letter `A B X`, ts6 sig1 rep1 + on-air (1 + L) | new |
 | **`0xEF`** | **Remote ID** | letter `B C E W N`, ts6 sig1 mac6 + ODID (25 or 3 + 25n) | new |
 
+**ADSBee feed UUIDs (`0xE4`).** Each feed has its own 128-bit UUID. Default: the device's 8-byte receiver ID
+(`bee0xxxxxxxxxxxx`) twice, `bee0xxxx-xxxx-xxxx-bee0-xxxxxxxxxxxx`, so readsb's 64-bit receiver ID is the device's.
+`NEW`: a random UUID v7. `DEFAULT`: back to the default UUID.
+
 **Why these codes.** Re-checked free in readsb dev (`bf8f8fd`; again for the capabilities check at `e576cba`,
 2026-11-06), dump1090-fa, mlat-client, mlat-server, beast-splitter and ADSBee firmware (main,
 `ads-l`, `t0948-*`): `E1 E2 E7 EA EE F0–FF` (`E5`, `E6`, `ED`, `EF` taken). The capabilities check takes `0xE5`: next to `0xE4`, the other
