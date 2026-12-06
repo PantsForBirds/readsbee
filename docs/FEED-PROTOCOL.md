@@ -46,6 +46,11 @@ repo and aren't included.
 | **`0xED`** | **ADS-L** | letter `A B X`, ts6 sig1 rep1 + on-air (1 + L) | new |
 | **`0xEF`** | **Remote ID** | letter `B C E W N`, ts6 sig1 mac6 + ODID (25 or 3 + 25n) | new |
 
+**ADSBee feed UUIDs (`0xE4`).** Each feed has its own 128-bit UUID (adsbee#450, 1090 firmware 0.11.0). New units
+and reset settings get a random version 7 UUID per feed. Units updated from older firmware keep the UUID they sent
+before, `bee0xxxx-xxxx-xxxx-bee0-xxxxxxxxxxxx` (the old 8-byte ID twice), so allow / deny lists and aggregator stats
+keep matching. readsb's receiver ID (`0xE3`, first 8 bytes) is the old ID for those units.
+
 **Why these codes.** Re-checked free in readsb dev (`bf8f8fd`; again for the capabilities check at `e576cba`,
 2026-11-06), dump1090-fa, mlat-client, mlat-server, beast-splitter and ADSBee firmware (main,
 `ads-l`, `t0948-*`): `E1 E2 E7 EA EE F0–FF` (`E5`, `E6`, `ED`, `EF` taken). The capabilities check takes `0xE5`: next to `0xE4`, the other
